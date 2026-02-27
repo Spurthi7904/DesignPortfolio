@@ -1,0 +1,840 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spurthi | Visual Designer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06080f;
+      --bg-soft: #0d111a;
+      --panel: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.13);
+      --text: #eef1f8;
+      --muted: #a6adbb;
+      --accent: #f4a63d;
+      --accent-2: #54d6cc;
+      --radius: 18px;
+      --shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Space Grotesk", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.26) 1px, transparent 1px),
+        radial-gradient(circle at 32% 72%, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        radial-gradient(circle at 76% 28%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+        radial-gradient(circle at 84% 70%, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 170px 170px, 220px 220px, 180px 180px, 250px 250px;
+      pointer-events: none;
+      opacity: 0.65;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 74% 9%, rgba(255, 121, 162, 0.11) 0%, transparent 34%),
+        radial-gradient(circle at 58% 3%, rgba(255, 167, 98, 0.09) 0%, transparent 30%),
+        radial-gradient(circle at 78% 12%, rgba(84, 214, 204, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 18% 86%, rgba(244, 166, 61, 0.13) 0%, transparent 30%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .wrap {
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+      padding: 24px 0 42px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(9, 14, 26, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: #f6f7fa;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: #d9deea;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px;
+      background: linear-gradient(155deg, rgba(8, 11, 19, 0.92) 0%, rgba(12, 17, 30, 0.88) 55%, rgba(13, 28, 35, 0.8) 100%);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 900px;
+      height: 900px;
+      left: -420px;
+      top: -520px;
+    }
+
+    .hero::after {
+      width: 760px;
+      height: 760px;
+      right: -390px;
+      top: -260px;
+    }
+
+    h1 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(2.1rem, 6vw, 4.9rem);
+      line-height: 0.95;
+      max-width: 11ch;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 1.03rem;
+      margin-bottom: 20px;
+    }
+
+    .lead strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-main {
+      color: #0a0e16;
+      background: linear-gradient(120deg, var(--accent), #ffd07a);
+    }
+
+    .btn-sub {
+      color: #edf1fa;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.08rem;
+      color: #fff;
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: #b6becf;
+    }
+
+    .proofline {
+      margin-top: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 8px 12px;
+      display: inline-flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #bcc4d3;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .hero-art {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-art::after {
+      content: "Brand Stories • Shelf Impact";
+      position: absolute;
+      right: -102px;
+      top: 125px;
+      transform: rotate(90deg);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-art-stack {
+      position: relative;
+      min-height: 525px;
+      display: block;
+      padding: 8px;
+    }
+
+    .hero-art-stack::before,
+    .hero-art-stack::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(22px);
+      pointer-events: none;
+      opacity: 0.5;
+      animation: smokeDrift 7s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    .hero-art-stack::before {
+      width: 210px;
+      height: 120px;
+      left: 14px;
+      top: 46px;
+      background: radial-gradient(circle at 35% 50%, rgba(255, 95, 120, 0.35) 0%, rgba(255, 95, 120, 0) 72%);
+    }
+
+    .hero-art-stack::after {
+      width: 230px;
+      height: 140px;
+      right: 16px;
+      bottom: 18px;
+      background: radial-gradient(circle at 60% 45%, rgba(255, 168, 80, 0.33) 0%, rgba(255, 168, 80, 0) 70%);
+      animation-delay: 1.1s;
+    }
+
+    .leaf-card {
+      width: min(285px, 86%);
+      aspect-ratio: 3 / 5;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      position: absolute;
+      left: 18px;
+      top: 28px;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.38);
+      transform: rotate(-10deg);
+      transition: transform 0.26s ease, box-shadow 0.26s ease, z-index 0s linear 0.01s;
+      background: linear-gradient(145deg, rgba(255, 90, 90, 0.28) 0%, rgba(10, 16, 28, 0.55) 100%);
+      z-index: 2;
+    }
+
+    .leaf-card.secondary {
+      width: min(300px, 90%);
+      position: absolute;
+      right: 6px;
+      top: 12px;
+      left: auto;
+      bottom: auto;
+      transform: rotate(7deg);
+      border-radius: 24px;
+      box-shadow: 0 15px 28px rgba(0, 0, 0, 0.45);
+      z-index: 3;
+    }
+
+    .leaf-card:hover {
+      z-index: 9;
+      transform: rotate(0deg) translateY(-8px) scale(1.03);
+      box-shadow: 0 22px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .leaf-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 64%;
+      display: block;
+      filter: saturate(1.05) contrast(1.04);
+    }
+
+    .leaf-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 28%, rgba(0, 0, 0, 0.46));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .leaf-card::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      z-index: 2;
+      color: #fff;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .leaf-card.secondary:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.03);
+    }
+
+    @keyframes smokeDrift {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.42;
+      }
+      to {
+        transform: translateY(-7px) scale(1.06);
+        opacity: 0.62;
+      }
+    }
+
+    .marquee {
+      margin-top: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .marquee-track {
+      min-width: 200%;
+      display: inline-flex;
+      gap: 26px;
+      padding: 9px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.72rem;
+      color: #b5bdd0;
+      animation: drift 18s linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    main {
+      margin-top: 18px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(150deg, rgba(13, 18, 31, 0.9) 0%, rgba(10, 14, 24, 0.82) 100%);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .section h2 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9fb0cd;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .about-copy p {
+      color: #bcc5d7;
+      margin-bottom: 10px;
+      max-width: 96ch;
+    }
+
+    .about-copy strong {
+      color: #fff;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.79rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: #dbe3f2;
+    }
+
+    .notes {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px;
+      color: #b9c3d8;
+      font-size: 0.9rem;
+    }
+
+    .showcase-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .showcase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .showcase-head p {
+      color: #b7c0d4;
+      max-width: 66ch;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .showcase-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .showcase-card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .thumb {
+      min-height: 155px;
+      position: relative;
+      background: #111a27;
+      overflow: hidden;
+    }
+
+    .thumb iframe {
+      width: 100%;
+      min-height: 155px;
+      height: 100%;
+      border: 0;
+      display: block;
+      pointer-events: none;
+      transform: scale(1.02);
+    }
+
+    .thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, 0.62));
+      z-index: 1;
+    }
+
+    .project-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 0.64rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .thumb-title {
+      position: absolute;
+      left: 10px;
+      bottom: 9px;
+      z-index: 2;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      max-width: calc(100% - 18px);
+      line-height: 1.2;
+    }
+
+    .showcase-meta {
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .showcase-meta strong {
+      font-size: 0.88rem;
+      line-height: 1.2;
+      color: #ecf0f9;
+      max-width: 18ch;
+    }
+
+    .showcase-meta span {
+      font-size: 0.72rem;
+      color: var(--accent-2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .mini-projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 7px;
+    }
+
+    .card p {
+      color: #b7c0d4;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .card .meta {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .contact p {
+      color: #bac3d7;
+      margin-bottom: 10px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 7px;
+      font-weight: 600;
+    }
+
+    .contact-list a {
+      color: #f2f5fb;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2px;
+    }
+
+    .ready {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(84, 214, 204, 0.12) 0%, rgba(244, 166, 61, 0.1) 100%);
+      padding: 16px;
+      color: #e4ebf9;
+    }
+
+    .ready strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 1rem;
+    }
+
+    footer {
+      margin-top: 15px;
+      text-align: center;
+      color: #8f9ab2;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 990px) {
+      .hero,
+      .about-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero::before,
+      .hero::after,
+      .hero-art::after {
+        display: none;
+      }
+
+      .stats,
+      .showcase-grid,
+      .mini-projects {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art-stack {
+        min-height: 500px;
+      }
+
+      .leaf-card {
+        left: 10px;
+        top: 26px;
+      }
+
+      .leaf-card.secondary {
+        right: 2px;
+        top: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Spurthi Inturu</div>
+      <div class="pill">Visual Designer • Packaging Focus</div>
+    </div>
+
+    <section class="hero" id="top">
+      <div>
+        <h1>Designs that stand out fast.</h1>
+        <p class="lead">
+          Hi! I'm Spurthi. I am a visual designer with <strong>1 year of freelance experience</strong> in bottle labels, food-brand identities, and campaign creatives. I design for shelf presence, instant readability, and memorable brand personality.
+        </p>
+        <div class="cta">
+          <a class="btn btn-main" href="#featured">View Project Constellation</a>
+          <a class="btn btn-sub" href="https://mail.google.com/mail/?view=cm&fs=1&to=spurthi.inturu07@gmail.com" target="_blank" rel="noopener">Contact Me</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>1+</strong><span>Year Freelance</span></div>
+          <div class="stat"><strong>15+</strong><span>Brand Labels</span></div>
+          <div class="stat"><strong>100%</strong><span>Real Client Work</span></div>
+        </div>
+        <div class="proofline">
+          <span>Beverage Labels</span><span>Restaurant Branding</span><span>Campaign Visuals</span><span>Logo Explorations</span>
+        </div>
+      </div>
+
+      <aside class="hero-art">
+        <div class="hero-art-stack">
+          <figure class="leaf-card" data-label="Root Rage - Pink Ombre">
+            <img src="assets/ROOT RAGE pink ombre.png" alt="Root Rage label design - pink ombre version" loading="lazy" />
+          </figure>
+          <figure class="leaf-card secondary" data-label="Root Rage - Red">
+            <img src="assets/ROOT RAGE red.png" alt="Root Rage label design - red version" loading="lazy" />
+          </figure>
+        </div>
+      </aside>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>PACKAGING-FIRST DESIGN</span><span>LABEL SYSTEMS</span><span>TYPOGRAPHY</span><span>CANVA</span><span>FIGMA</span><span>OPEN TO LEARN NEW PLATFORMS</span><span>CLIENT-READY FILES</span>
+        <span>PACKAGING-FIRST DESIGN</span><span>LABEL SYSTEMS</span><span>TYPOGRAPHY</span><span>CANVA</span><span>FIGMA</span><span>OPEN TO LEARN NEW PLATFORMS</span><span>CLIENT-READY FILES</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="section">
+        <h2>About</h2>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              My work focuses on packaging and identity systems where clarity and impact must work instantly. I build visual hierarchy with type, contrast, and color logic to make products easier to notice and remember.
+            </p>
+            <p>
+              I primarily work in <strong>Canva</strong> and also use Figma to deliver clean, print-ready and marketing-ready outputs. I am open to exploring new platforms based on project needs.
+            </p>
+            <div class="chips">
+              <span class="chip">Canva</span>
+              <span class="chip">Figma</span>
+              <span class="chip">Open to New Platforms</span>
+              <span class="chip">Packaging Design</span>
+              <span class="chip">Brand Identity</span>
+              <span class="chip">Typography</span>
+              <span class="chip">Print Production</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="featured">
+        <h2>Featured Work</h2>
+        <div class="showcase-kicker">Project constellation</div>
+        <div class="showcase-head">
+          <p>Each card is a real client project preview. Open any tile to view the complete PDF case file.</p>
+          <a class="btn btn-main" href="assets/THE WATER COMPANY Marketing sample.pdf" target="_blank" rel="noopener">Open Featured Sample</a>
+        </div>
+        <div class="showcase-grid">
+          <article class="showcase-card"><a href="assets/THE WATER COMPANY Marketing sample.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/THE WATER COMPANY Marketing sample.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="The Water Company thumbnail" loading="lazy"></iframe><span class="project-tag">Packaging</span><span class="thumb-title">The Water Company</span></div><div class="showcase-meta"><strong>Marketing Label System</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/The One Jubilee (500ml).pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/The One Jubilee (500ml).pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="The One Jubilee thumbnail" loading="lazy"></iframe><span class="project-tag">Packaging</span><span class="thumb-title">The One Jubilee</span></div><div class="showcase-meta"><strong>500ml Bottle Design</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/ROOT RAGE.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/ROOT RAGE.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Root Rage thumbnail" loading="lazy"></iframe><span class="project-tag">Branding</span><span class="thumb-title">Root Rage</span></div><div class="showcase-meta"><strong>Bold Beverage Identity</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/HIVE.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/HIVE.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Hive thumbnail" loading="lazy"></iframe><span class="project-tag">Branding</span><span class="thumb-title">Hive</span></div><div class="showcase-meta"><strong>Visual Direction</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/FNF.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/FNF.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="FNF thumbnail" loading="lazy"></iframe><span class="project-tag">Campaign</span><span class="thumb-title">FNF</span></div><div class="showcase-meta"><strong>Creative Marketing Pack</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/PRO 360 PADDLE.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/PRO 360 PADDLE.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Pro 360 Paddle thumbnail" loading="lazy"></iframe><span class="project-tag">Product</span><span class="thumb-title">Pro 360 Paddle</span></div><div class="showcase-meta"><strong>Sports Product Visuals</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Jivanta LOGO DESIGN.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Jivanta LOGO DESIGN.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Jivanta thumbnail" loading="lazy"></iframe><span class="project-tag">Logo</span><span class="thumb-title">Jivanta</span></div><div class="showcase-meta"><strong>Logo Exploration</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Zythum.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Zythum.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Zythum thumbnail" loading="lazy"></iframe><span class="project-tag">Branding</span><span class="thumb-title">Zythum</span></div><div class="showcase-meta"><strong>Brand Identity Case</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Ministry of South.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Ministry of South.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Ministry of South thumbnail" loading="lazy"></iframe><span class="project-tag">Restaurant</span><span class="thumb-title">Ministry of South</span></div><div class="showcase-meta"><strong>Food Brand Visuals</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Dalchin_restaurant.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Dalchin_restaurant.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Dalchin thumbnail" loading="lazy"></iframe><span class="project-tag">Restaurant</span><span class="thumb-title">Dalchin</span></div><div class="showcase-meta"><strong>Restaurant Identity</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Roast and Krunch Cafe.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Roast and Krunch Cafe.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Roast and Krunch thumbnail" loading="lazy"></iframe><span class="project-tag">Cafe</span><span class="thumb-title">Roast and Krunch</span></div><div class="showcase-meta"><strong>Cafe Visual Language</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Raju Gari Bhojanam.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Raju Gari Bhojanam.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Raju Gari thumbnail" loading="lazy"></iframe><span class="project-tag">Restaurant</span><span class="thumb-title">Raju Gari Bhojanam</span></div><div class="showcase-meta"><strong>Traditional Food Branding</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Anand bhavan tiffins and meals.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Anand bhavan tiffins and meals.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Anand Bhavan thumbnail" loading="lazy"></iframe><span class="project-tag">Restaurant</span><span class="thumb-title">Anand Bhavan</span></div><div class="showcase-meta"><strong>Tiffins and Meals Branding</strong><span>PDF</span></div></a></article>
+          <article class="showcase-card"><a href="assets/Pooja Constructions Marketing.pdf" target="_blank" rel="noopener"><div class="thumb"><iframe src="assets/Pooja Constructions Marketing.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Pooja Constructions thumbnail" loading="lazy"></iframe><span class="project-tag">Marketing</span><span class="thumb-title">Pooja Constructions</span></div><div class="showcase-meta"><strong>Construction Campaign Kit</strong><span>PDF</span></div></a></article>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <h2>Case Snapshots</h2>
+        <div class="mini-projects">
+          <article class="card">
+            <h3>Marketing Campaign Visuals</h3>
+            <p>Created scroll-stopping campaign creatives with clear messaging hierarchy for digital promotions and launch moments.</p>
+            <div class="meta">Marketing Design</div>
+          </article>
+          <article class="card">
+            <h3>Flavor-Series Label System</h3>
+            <p>Built repeatable label architecture using fixed zones for logo, flavor, and compliance text.</p>
+            <div class="meta">System Design</div>
+          </article>
+          <article class="card">
+            <h3>High-Visibility Event Bottles</h3>
+            <p>Designed event labels optimized for venue lighting and quick product recognition in photos.</p>
+            <div class="meta">Campaign Packaging</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Contact</h2>
+        <div class="contact">
+          <div>
+            <p>I am currently open to Visual Designer and Packaging Designer opportunities.</p>
+            <div class="contact-list">
+              <div>Email: <a href="mailto:spurthi.inturu07@gmail.com">spurthi.inturu07@gmail.com</a></div>
+              <div>Phone: <a href="tel:+917285956898">+91 72859 56898</a></div>
+              <div>LinkedIn: <a href="https://www.linkedin.com/in/spurthi-inturu-34984a27a/" target="_blank" rel="noopener">linkedin.com/in/spurthi-inturu-34984a27a</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      2026 Spurthi. Visual Designer Portfolio.
+    </footer>
+  </div>
+</body>
+</html>
